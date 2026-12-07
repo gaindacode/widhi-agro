@@ -153,3 +153,11 @@ footer ul { padding-left: 18px; margin: 8px 0 0; }
 .wa-float[hidden] { display: none; }
 .wa-float svg { width: 24px; height: 24px; fill: #fff; flex: none; }
 @media (max-width: 520px) { .wa-float span { display: none; } .wa-float { padding: 14px; } }
+
+/* products: four cards, feed placeholder */
+.cards { grid-template-columns: repeat(4, 1fr); }
+.card-ph { aspect-ratio: 4/3; display: grid; place-items: center; background: var(--cream); padding: 0 !important; }
+.card-ph svg { width: 72px; height: 72px; fill: var(--leaf); stroke: var(--leaf); stroke-width: 2; stroke-linecap: round; }
+.card-ph svg path:last-child { fill: var(--corn); stroke: var(--corn); }
+@media (max-width: 960px) { .cards { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .cards { grid-template-columns: 1fr; } }

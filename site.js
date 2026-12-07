@@ -5,7 +5,7 @@ const CONTACT = {
   whatsapp: ["9779851036878", "9779849965278"], // digits only with country code
   email: "widhiagro@gmail.com",      // e.g. "info@example.com"
   facebook: "",   // full page URL
-  mapUrl: "https://maps.app.goo.gl/guCiUyuUHNfGvfTP9"
+  mapUrl: "https://www.google.com/maps/place/Widhi+Agro+Pvt+Ltd/@27.6817574,84.5055927,17z/data=!4m6!3m5!1s0x3994e571d0cb0c61:0x122c942157943475!8m2!3d27.6817574!4d84.5055927!16s%2Fg%2F11p2w_k0rv"
 };
 // ---------------------------------------------------------------------------------------
 

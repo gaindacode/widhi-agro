@@ -2,8 +2,7 @@
 const CONTACT = {
   phone: "+977-9851036878",
   phone2: "+977-9849965278", // optional second number
-  //     // e.g. "+977 98XXXXXXXX"
-  whatsapp: "",   // digits only with country code, e.g. "97798XXXXXXXX"
+  whatsapp: ["9779851036878", "9779849965278"], // digits only with country code
   email: "widhiagro@gmail.com",      // e.g. "info@example.com"
   facebook: "",   // full page URL
   mapUrl: "https://maps.app.goo.gl/guCiUyuUHNfGvfTP9"
@@ -28,6 +27,12 @@ function setLang(lang) {
   document.querySelectorAll("[data-i18n]").forEach(el => {
     el.textContent = dict[el.dataset.i18n] ?? I18N.en[el.dataset.i18n] ?? "";
   });
+  document.querySelectorAll("img[data-alt]").forEach(img => {
+    img.alt = dict[img.dataset.alt] ?? I18N.en[img.dataset.alt] ?? "";
+  });
+  const wa = [].concat(CONTACT.whatsapp || [])[0];
+  if (wa) document.getElementById("wa-float").href =
+    "https://wa.me/" + wa + "?text=" + encodeURIComponent(dict.wa_msg || I18N.en.wa_msg);
   document.querySelectorAll(".lang button").forEach(b =>
     b.setAttribute("aria-pressed", String(b.dataset.lang === lang)));
   try { localStorage.setItem("lang", lang); } catch (e) {}
@@ -51,7 +56,6 @@ function show(id, text, href) {
 }
 const any = [
   show("phone", CONTACT.phone, "tel:" + CONTACT.phone.replace(/[^+\d]/g, "")),
-  show("whatsapp", CONTACT.whatsapp && "+" + CONTACT.whatsapp, "https://wa.me/" + CONTACT.whatsapp),
   show("email", CONTACT.email, "mailto:" + CONTACT.email),
   show("facebook", CONTACT.facebook && CONTACT.facebook.replace(/^https?:\/\/(www\.)?/, ""), CONTACT.facebook)
 ].some(Boolean);
@@ -60,7 +64,19 @@ if (CONTACT.phone2) {
   p2.textContent = CONTACT.phone2; p2.href = "tel:" + CONTACT.phone2.replace(/[^+\d]/g, "");
   p2.hidden = false;
 }
-document.getElementById("row-soon").hidden = any;
+const waList = [].concat(CONTACT.whatsapp || []).filter(Boolean);
+if (waList.length) {
+  const dd = document.getElementById("whatsapp-list");
+  waList.forEach(n => {
+    const a = document.createElement("a");
+    a.href = "https://wa.me/" + n; a.target = "_blank"; a.rel = "noopener";
+    a.textContent = "+" + n.slice(0, 3) + "-" + n.slice(3); a.style.display = "block";
+    dd.appendChild(a);
+  });
+  document.getElementById("row-whatsapp").hidden = false;
+  document.getElementById("wa-float").hidden = false;
+}
+document.getElementById("row-soon").hidden = any || waList.length > 0;
 document.getElementById("maplink").href = CONTACT.mapUrl;
 document.getElementById("year").textContent = new Date().getFullYear();
 

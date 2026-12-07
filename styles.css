@@ -141,3 +141,9 @@ footer ul { padding-left: 18px; margin: 8px 0 0; }
 .farmers .btn { margin-top: 8px; }
 #phone2 { display: block; }
 #phone2[hidden] { display: none; }
+
+/* facility */
+.facility { display: grid; grid-template-columns: repeat(4, 1fr); grid-auto-rows: 300px; grid-auto-flow: dense; gap: 12px; margin-top: 24px; }
+.facility figure { position: relative; margin: 0; border-radius: 12px; overflow: hidden; }
+.facility .wide { grid-column: span 2; }
+@media (max-width: 960px) { .facility { grid-template-columns: repeat(2, 1fr); grid-auto-rows: 210px; } }
